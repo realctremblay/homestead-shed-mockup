@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta
+    name="description"
+    content="Design your own shed with our interactive tool from Homestead Garden Sheds."
+  >
+  <title>Design Your Own Shed with Our Interactive Tool | Homestead Garden Sheds</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+  <script>
+    (() => {
+      const param = new URLSearchParams(window.location.search).get("scoutTheme");
+      const theme =
+        param || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.css" rel="stylesheet">
+  <link href="site.css" rel="stylesheet">
+</head>
+
+<body>
+  <div data-site-header></div>
+
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="container">
+        <nav aria-label="Breadcrumb">
+          <ol class="breadcrumb mb-4">
+            <li class="breadcrumb-item"><a href="homesteadshed.html">Home</a></li>
+            <li class="breadcrumb-item"><a href="services.html">Services</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Design your own shed with our interactive tool</li>
+          </ol>
+        </nav>
+
+        <div class="row align-items-end g-5">
+          <div class="col-lg-8">
+            <span class="sample-badge mb-3">Interactive Three.js prototype</span>
+            <h1 class="display-title mb-4">Design your own shed with our interactive tool.</h1>
+            <p class="lead-copy">
+              Resize the footprint, change the siding color, place windows on any wall,
+              add shutters or a dormer, choose side doors, and rotate between all four elevations.
+            </p>
+          </div>
+          <div class="col-lg-4">
+            <div class="shed-builder-note">
+              <strong>Concept visualization only.</strong>
+              Geometry, proportions, options, colors, and pricing are illustrative—not
+              construction drawings or current Homestead product specifications.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container-fluid px-3 px-xl-5">
+        <div class="row g-4 align-items-start">
+          <div class="col-xl-8">
+            <div class="shed-builder-stage">
+              <div class="shed-builder-toolbar">
+                <div>
+                  <strong class="d-block">Classic Gable 3D preview</strong>
+                  <span class="small text-muted-custom">
+                    Drag to rotate. Use the buttons for exact elevations.
+                  </span>
+                </div>
+
+                <div class="shed-view-buttons" aria-label="Choose a shed elevation">
+                  <button class="shed-view-button active" type="button" data-shed-view="front">Front</button>
+                  <button class="shed-view-button" type="button" data-shed-view="perspective">Perspective</button>
+                  <button class="shed-view-button" type="button" data-shed-view="right">Right</button>
+                  <button class="shed-view-button" type="button" data-shed-view="rear">Rear</button>
+                  <button class="shed-view-button" type="button" data-shed-view="left">Left</button>
+                </div>
+              </div>
+
+              <div
+                class="shed-canvas"
+                data-shed-canvas
+                role="img"
+                aria-label="Interactive three-dimensional shed preview"
+              >
+                <div class="shed-render-status" data-render-status>Loading the 3D shed…</div>
+              </div>
+
+              <div class="shed-stage-footer d-flex flex-wrap justify-content-between gap-2">
+                <span data-shed-description aria-live="polite">
+                  White 12-foot-wide × 16-foot-long shed with a clerestory dormer, black trim, black paneled transom doors, two divided-light front windows, black shutters, and flower boxes.
+                </span>
+                <span>Rendering powered by Three.js (MIT License)</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-xl-4">
+            <form class="shed-control-panel" data-3d-shed-controls>
+              <div class="shed-control-header d-flex justify-content-between align-items-start gap-3">
+                <div>
+                  <p class="eyebrow mb-1">Build controls</p>
+                  <h2 class="h3 mb-0">Customize the shed</h2>
+                </div>
+                <div class="d-flex flex-column align-items-end gap-2">
+                  <div class="form-check">
+                    <input class="form-check-input" id="autoRotate" name="autoRotate" type="checkbox" checked>
+                    <label class="form-check-label small fw-bold" for="autoRotate">Slow rotation</label>
+                  </div>
+                  <button class="btn btn-sm btn-outline-primary" type="reset" data-reset-shed>Reset</button>
+                </div>
+              </div>
+
+              <ul class="nav nav-tabs shed-control-tabs" role="tablist">
+                <li class="nav-item" role="presentation">
+                  <button class="nav-link active" id="structure-tab" data-bs-toggle="tab" data-bs-target="#structure-pane" type="button" role="tab" aria-controls="structure-pane" aria-selected="true">Structure</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                  <button class="nav-link" id="front-tab" data-bs-toggle="tab" data-bs-target="#front-pane" type="button" role="tab" aria-controls="front-pane" aria-selected="false">Front</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                  <button class="nav-link" id="sides-tab" data-bs-toggle="tab" data-bs-target="#sides-pane" type="button" role="tab" aria-controls="sides-pane" aria-selected="false">Sides</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                  <button class="nav-link" id="summary-tab" data-bs-toggle="tab" data-bs-target="#summary-pane" type="button" role="tab" aria-controls="summary-pane" aria-selected="false">Summary</button>
+                </li>
+              </ul>
+
+              <div class="tab-content shed-control-tab-content">
+                <div class="tab-pane fade show active" id="structure-pane" role="tabpanel" aria-labelledby="structure-tab" tabindex="0">
+                  <fieldset class="shed-control-group">
+                    <legend class="h5">Footprint</legend>
+                    <label class="shed-range-label" for="shedLength">
+                      Length
+                      <output class="shed-range-output" for="shedLength" data-length-output>16 ft</output>
+                    </label>
+                    <input class="form-range mb-3" id="shedLength" name="length" type="range" min="8" max="16" step="2" value="16">
+
+                    <label class="shed-range-label" for="shedWidth">
+                      Width
+                      <output class="shed-range-output" for="shedWidth" data-width-output>12 ft</output>
+                    </label>
+                    <input class="form-range" id="shedWidth" name="width" type="range" min="10" max="24" step="2" value="12">
+                    <p class="form-text mb-0">Dimensions change in two-foot increments.</p>
+                  </fieldset>
+
+                  <fieldset class="shed-control-group">
+                    <legend class="h5">Shed color</legend>
+                    <div class="shed-color-grid">
+                      <div>
+                        <input class="btn-check" type="radio" name="shedColor" id="shedRed" value="red">
+                        <label class="shed-color-choice" for="shedRed">Red</label>
+                      </div>
+                      <div>
+                        <input class="btn-check" type="radio" name="shedColor" id="shedGreen" value="green">
+                        <label class="shed-color-choice" for="shedGreen">Green</label>
+                      </div>
+                      <div>
+                        <input class="btn-check" type="radio" name="shedColor" id="shedGray" value="gray">
+                        <label class="shed-color-choice" for="shedGray">Gray</label>
+                      </div>
+                      <div>
+                        <input class="btn-check" type="radio" name="shedColor" id="shedBlack" value="black">
+                        <label class="shed-color-choice" for="shedBlack">Black</label>
+                      </div>
+                      <div>
+                        <input class="btn-check" type="radio" name="shedColor" id="shedWhite" value="white" checked>
+                        <label class="shed-color-choice" for="shedWhite">White</label>
+                      </div>
+                    </div>
+                  </fieldset>
+
+                  <fieldset class="shed-control-group">
+                    <legend class="h5">Trim color</legend>
+                    <select class="form-select" id="trimColor" name="trimColor">
+                      <option value="white">White trim</option>
+                      <option value="black" selected>Black trim</option>
+                    </select>
+                  </fieldset>
+
+                  <div class="shed-builder-note">
+                    <strong>Preview materials:</strong>
+                    horizontal vinyl-look siding with a staggered black-shingle roof.
+                  </div>
+                </div>
+
+                <div class="tab-pane fade" id="front-pane" role="tabpanel" aria-labelledby="front-tab" tabindex="0">
+                  <fieldset class="shed-control-group">
+                    <legend class="h5">Double doors</legend>
+                    <div class="row g-3">
+                      <div class="col-sm-6">
+                        <div class="form-check">
+                          <input class="form-check-input" id="doorWindows" name="doorWindows" type="checkbox" checked>
+                          <label class="form-check-label" for="doorWindows">
+                            Add transom windows
+                          </label>
+                        </div>
+                      </div>
+                      <div class="col-sm-6">
+                        <label class="form-label" for="doorColor">Door color</label>
+                        <select class="form-select" id="doorColor" name="doorColor">
+                          <option value="black" selected>Black</option>
+                          <option value="brown">Brown</option>
+                          <option value="green">Green</option>
+                          <option value="red">Red</option>
+                          <option value="white">White</option>
+                        </select>
+                      </div>
+                    </div>
+                  </fieldset>
+
+                  <fieldset class="shed-control-group">
+                    <legend class="h5">Front windows</legend>
+                    <label class="form-label" for="frontWindows">Divided-light windows</label>
+                    <select class="form-select" id="frontWindows" name="frontWindows">
+                      <option value="0">No front windows</option>
+                      <option value="1">1 front window</option>
+                      <option value="2" selected>2 front windows</option>
+                    </select>
+                    <p class="form-text">The centered paneled double doors remain standard.</p>
+                  </fieldset>
+
+                  <fieldset class="shed-control-group">
+                    <legend class="h5">Window add-ons</legend>
+                    <div class="row g-3">
+                      <div class="col-sm-6">
+                        <div class="form-check mb-2">
+                          <input class="form-check-input" id="shedShutters" name="shutters" type="checkbox" checked>
+                          <label class="form-check-label" for="shedShutters">Add shutters</label>
+                        </div>
+                        <label class="form-label" for="shutterColor">Shutter color</label>
+                        <select class="form-select" id="shutterColor" name="shutterColor">
+                          <option value="black" selected>Black</option>
+                          <option value="white">White</option>
+                          <option value="brown">Brown</option>
+                          <option value="green">Green</option>
+                        </select>
+                      </div>
+                      <div class="col-sm-6">
+                        <div class="form-check mb-2">
+                          <input class="form-check-input" id="gardenBoxes" name="gardenBoxes" type="checkbox" checked>
+                          <label class="form-check-label" for="gardenBoxes">Add flower boxes</label>
+                        </div>
+                        <label class="form-label" for="gardenBoxColor">Flower-box color</label>
+                        <select class="form-select" id="gardenBoxColor" name="gardenBoxColor">
+                          <option value="natural" selected>Natural wood</option>
+                          <option value="black">Black</option>
+                          <option value="white">White</option>
+                          <option value="green">Green</option>
+                        </select>
+                      </div>
+                    </div>
+                  </fieldset>
+
+                  <fieldset class="shed-control-group">
+                    <legend class="h5">Roof add-on</legend>
+                    <div class="form-check">
+                      <input class="form-check-input" id="shedDormer" name="dormer" type="checkbox" checked>
+                      <label class="form-check-label" for="shedDormer">
+                        Add a wide roof-pitch shed dormer with clerestory windows
+                      </label>
+                    </div>
+                  </fieldset>
+                </div>
+
+                <div class="tab-pane fade" id="sides-pane" role="tabpanel" aria-labelledby="sides-tab" tabindex="0">
+                  <fieldset class="shed-control-group">
+                    <legend class="h5">Additional windows</legend>
+                    <div class="shed-window-grid">
+                      <div>
+                        <label class="form-label" for="rightWindows">Right</label>
+                        <select class="form-select" id="rightWindows" name="rightWindows">
+                          <option value="0" selected>None</option>
+                          <option value="1">1 window</option>
+                          <option value="2">2 windows</option>
+                        </select>
+                      </div>
+                      <div>
+                        <label class="form-label" for="rearWindows">Rear</label>
+                        <select class="form-select" id="rearWindows" name="rearWindows">
+                          <option value="0" selected>None</option>
+                          <option value="1">1 window</option>
+                          <option value="2">2 windows</option>
+                        </select>
+                      </div>
+                      <div>
+                        <label class="form-label" for="leftWindows">Left</label>
+                        <select class="form-select" id="leftWindows" name="leftWindows">
+                          <option value="0" selected>None</option>
+                          <option value="1">1 window</option>
+                          <option value="2">2 windows</option>
+                        </select>
+                      </div>
+                    </div>
+                  </fieldset>
+
+                  <fieldset class="shed-control-group">
+                    <legend class="h5">Optional side door</legend>
+                    <select class="form-select" id="sideDoor" name="sideDoor">
+                      <option value="none" selected>No side door</option>
+                      <option value="left">Left side</option>
+                      <option value="right">Right side</option>
+                      <option value="both">Both sides</option>
+                    </select>
+                  </fieldset>
+                </div>
+
+                <div class="tab-pane fade" id="summary-pane" role="tabpanel" aria-labelledby="summary-tab" tabindex="0">
+                  <div class="shed-builder-summary mb-3">
+                    <p class="mega-menu-heading">Current concept</p>
+                    <dl class="mb-0">
+                      <div class="spec-row"><dt>Footprint</dt><dd data-builder-size>12′ W × 16′ L</dd></div>
+                      <div class="spec-row"><dt>Color</dt><dd data-builder-color>White</dd></div>
+                      <div class="spec-row"><dt>Trim</dt><dd data-builder-trim>Black</dd></div>
+                      <div class="spec-row"><dt>Siding</dt><dd>Vinyl-look lap</dd></div>
+                      <div class="spec-row"><dt>Roof</dt><dd>Black shingles</dd></div>
+                      <div class="spec-row"><dt>Front doors</dt><dd data-builder-front-door>Black · transoms</dd></div>
+                      <div class="spec-row"><dt>Windows</dt><dd data-builder-windows>2 front</dd></div>
+                      <div class="spec-row"><dt>Shutters</dt><dd data-builder-shutters>Yes · Black</dd></div>
+                      <div class="spec-row"><dt>Flower boxes</dt><dd data-builder-boxes>Yes · Natural wood</dd></div>
+                      <div class="spec-row"><dt>Dormer</dt><dd data-builder-dormer>Yes</dd></div>
+                      <div class="spec-row"><dt>Side door</dt><dd data-builder-door>None</dd></div>
+                    </dl>
+                  </div>
+
+                  <div class="shed-builder-note">
+                    <strong>Pricing by consultation.</strong>
+                    Final pricing depends on the selected structure, materials, site,
+                    delivery route, preparation, permits, and current availability.
+                  </div>
+                </div>
+              </div>
+
+              <div class="shed-control-actions">
+                <a class="btn btn-primary w-100 mb-2" href="quote.html">Discuss this concept</a>
+                <a class="btn btn-outline-primary w-100" href="contact.html">Visit the lot</a>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section surface-section">
+      <div class="container">
+        <div class="row g-5">
+          <div class="col-lg-5">
+            <p class="eyebrow">Prototype scope</p>
+            <h2 class="section-title">What this demonstrates.</h2>
+          </div>
+          <div class="col-lg-7">
+            <ul class="check-list">
+              <li>Real-time dimensional changes from 8 × 10 through 16 × 24</li>
+              <li>Red, green, gray, and black shed finishes</li>
+              <li>Independent front-door colors and removable transom glazing</li>
+              <li>Independent window counts for the front, rear, left, and right walls</li>
+              <li>Shutters applied automatically to all selected windows</li>
+              <li>Optional wide clerestory shed dormer and left, right, or dual side doors</li>
+              <li>Front, right, rear, and left elevation buttons plus drag rotation</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div data-site-footer></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.js"></script>
+  <script src="site.js"></script>
+  <script src="assets/vendor/three.js"></script>
+  <script src="shed-designer-3d.js?v=22"></script>
+</body>
+</html>

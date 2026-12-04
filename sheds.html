@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore shed styles and planning options in the Homestead Garden Sheds concept redesign.">
+  <title>Sheds | Homestead Garden Sheds Concept</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+  <script>
+    (() => {
+      const param = new URLSearchParams(window.location.search).get("scoutTheme");
+      const theme =
+        param || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.css" rel="stylesheet">
+  <link href="site.css" rel="stylesheet">
+</head>
+
+<body>
+  <div data-site-header></div>
+
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="container">
+        <nav aria-label="Breadcrumb">
+          <ol class="breadcrumb mb-4">
+            <li class="breadcrumb-item"><a href="homesteadshed.html">Home</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Sheds</li>
+          </ol>
+        </nav>
+
+        <div class="row align-items-center g-5">
+          <div class="col-lg-6">
+            <p class="eyebrow">American-made storage and workspaces</p>
+            <h1 class="display-title mb-4">A shed should solve today’s need and leave room for tomorrow’s ideas.</h1>
+            <p class="lead-copy">
+              Whether you are planning storage, a workshop, a studio, or a dedicated hobby
+              space, start with the way the building needs to work—then shape the style around it.
+            </p>
+            <div class="d-flex flex-wrap gap-3 mt-4">
+              <a class="btn btn-primary" href="quote.html">Request a shed quote</a>
+              <a class="btn btn-outline-primary" href="#styles">Compare styles</a>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <img
+              class="page-hero-image"
+              src="assets/shed-hero.webp"
+              alt="Wood storage shed displayed outdoors"
+            >
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="row g-5">
+          <div class="col-lg-7">
+            <p class="eyebrow">Built around the use</p>
+            <h2 class="section-title mb-4">More than a place to put things.</h2>
+            <p class="lead-copy">
+              Homestead’s current offering emphasizes high-quality, long-lasting,
+              American-made garden sheds. This concept expands the browsing experience so
+              visitors can quickly connect a building style to a real-life use.
+            </p>
+          </div>
+          <div class="col-lg-5">
+            <div class="content-card">
+              <h3 class="h5">Start with these questions</h3>
+              <ul class="check-list mt-3">
+                <li>What has to fit inside now?</li>
+                <li>Will you work or spend time inside?</li>
+                <li>How wide and tall is the delivery route?</li>
+                <li>Which doors and windows support the layout?</li>
+                <li>What exterior details complement the property?</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section surface-section" id="styles">
+      <div class="container">
+        <div class="mb-5">
+          <span class="sample-badge mb-3">Sample product naming and specifications</span>
+          <h2 class="section-title">Compare popular shed profiles.</h2>
+          <p class="lead-copy">
+            These example categories demonstrate how the future site could organize styles.
+            Final names, specifications, and availability should be confirmed by Homestead.
+          </p>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-md-6 col-xl-3">
+            <article class="product-card">
+              <img
+                src="assets/shed-classic.webp"
+                alt="Sample classic gable shed"
+                loading="lazy"
+              >
+              <div class="card-body">
+                <p class="eyebrow">Sample style</p>
+                <h3 class="h4">Classic Gable</h3>
+                <p class="text-muted-custom">A familiar roofline with flexible door, window, and storage options.</p>
+                <ul class="small ps-3 mb-0">
+                  <li>Everyday storage</li>
+                  <li>Yard equipment</li>
+                  <li>Workshop layouts</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-md-6 col-xl-3">
+            <article class="product-card">
+              <img
+                src="assets/shed-barn.webp"
+                alt="Sample barn-style shed"
+                loading="lazy"
+              >
+              <div class="card-body">
+                <p class="eyebrow">Sample style</p>
+                <h3 class="h4">Dutch Barn</h3>
+                <p class="text-muted-custom">A high-capacity profile with overhead volume for loft or seasonal storage.</p>
+                <ul class="small ps-3 mb-0">
+                  <li>Maximum cubic storage</li>
+                  <li>Loft-ready layouts</li>
+                  <li>Traditional character</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-md-6 col-xl-3">
+            <article class="product-card">
+              <img
+                src="assets/shed-barn.webp"
+                alt="Sample Quaker-style shed"
+                loading="lazy"
+              >
+              <div class="card-body">
+                <p class="eyebrow">Sample style</p>
+                <h3 class="h4">Quaker</h3>
+                <p class="text-muted-custom">An offset roofline that creates visual interest and a practical front overhang.</p>
+                <ul class="small ps-3 mb-0">
+                  <li>Garden storage</li>
+                  <li>Creative studios</li>
+                  <li>Distinctive curb appeal</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-md-6 col-xl-3">
+            <article class="product-card">
+              <img
+                src="assets/garage-hero.webp"
+                alt="Sample studio shed with multiple windows"
+                loading="lazy"
+              >
+              <div class="card-body">
+                <p class="eyebrow">Sample style</p>
+                <h3 class="h4">Studio</h3>
+                <p class="text-muted-custom">A brighter, more finished profile designed for work, art, or retreat space.</p>
+                <ul class="small ps-3 mb-0">
+                  <li>Natural light</li>
+                  <li>Flexible interiors</li>
+                  <li>Modern lines</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="sample-inventory">
+      <div class="container">
+        <div class="row g-5 align-items-start">
+          <div class="col-lg-5">
+            <span class="sample-badge mb-3">Sample mockup inventory</span>
+            <h2 class="section-title mb-4">Turn inventory into an easier decision.</h2>
+            <p class="lead-copy">
+              A future version could connect on-lot buildings to dimensions, included
+              features, lead time, and a direct inquiry. The examples at right are invented
+              solely to demonstrate the presentation.
+            </p>
+            <a class="btn btn-primary" href="quote.html">Ask about a shed</a>
+          </div>
+
+          <div class="col-lg-7">
+            <div class="d-grid gap-3">
+              <article class="sample-card">
+                <div class="d-flex flex-wrap justify-content-between gap-3">
+                  <div>
+                    <p class="eyebrow mb-1">Sample listing HGS-101</p>
+                    <h3 class="h4 mb-2">10 × 14 Classic Gable</h3>
+                    <p class="text-muted-custom mb-0">Double doors · two windows · board-and-batten siding</p>
+                  </div>
+                  <div class="text-lg-end">
+                    <strong class="h4 d-block">$6,850</strong>
+                    <span class="small text-muted-custom">Illustrative only</span>
+                  </div>
+                </div>
+              </article>
+
+              <article class="sample-card">
+                <div class="d-flex flex-wrap justify-content-between gap-3">
+                  <div>
+                    <p class="eyebrow mb-1">Sample listing HGS-102</p>
+                    <h3 class="h4 mb-2">12 × 20 Highwall Workshop</h3>
+                    <p class="text-muted-custom mb-0">Extra wall height · transom windows · workbench-ready</p>
+                  </div>
+                  <div class="text-lg-end">
+                    <strong class="h4 d-block">$11,400</strong>
+                    <span class="small text-muted-custom">Illustrative only</span>
+                  </div>
+                </div>
+              </article>
+
+              <article class="sample-card">
+                <div class="d-flex flex-wrap justify-content-between gap-3">
+                  <div>
+                    <p class="eyebrow mb-1">Sample listing HGS-103</p>
+                    <h3 class="h4 mb-2">8 × 12 Quaker Garden</h3>
+                    <p class="text-muted-custom mb-0">Single door · potting window · compact footprint</p>
+                  </div>
+                  <div class="text-lg-end">
+                    <strong class="h4 d-block">$5,450</strong>
+                    <span class="small text-muted-custom">Illustrative only</span>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section accent-section">
+      <div class="container">
+        <div class="row align-items-center g-4">
+          <div class="col-lg-8">
+            <p class="eyebrow">Next step</p>
+            <h2 class="section-title mb-3">Bring your dimensions, photos, and wish list.</h2>
+            <p class="lead-copy mb-0">The sample quote form captures the project details a specialist would need for a useful first conversation.</p>
+          </div>
+          <div class="col-lg-4 text-lg-end">
+            <a class="btn btn-light btn-lg" href="quote.html">Start a shed quote</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div data-site-footer></div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.js"></script>
+  <script src="site.js"></script>
+</body>
+</html>

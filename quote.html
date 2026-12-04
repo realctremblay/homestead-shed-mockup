@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Demonstration quote-request experience for the Homestead Garden Sheds concept redesign.">
+  <title>Request a Quote | Homestead Garden Sheds Concept</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+  <script>
+    (() => {
+      const param = new URLSearchParams(window.location.search).get("scoutTheme");
+      const theme =
+        param || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.css" rel="stylesheet">
+  <link href="site.css" rel="stylesheet">
+</head>
+
+<body>
+  <div data-site-header></div>
+
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="container">
+        <nav aria-label="Breadcrumb">
+          <ol class="breadcrumb mb-4">
+            <li class="breadcrumb-item"><a href="homesteadshed.html">Home</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Request a quote</li>
+          </ol>
+        </nav>
+        <div class="row g-5 align-items-end">
+          <div class="col-lg-8">
+            <span class="sample-badge mb-3">Interactive demonstration only</span>
+            <h1 class="display-title mb-4">Tell the whole project story—not just the product name.</h1>
+            <p class="lead-copy">
+              This sample form demonstrates a stronger project-intake flow. It does not
+              transmit, email, upload, or save any information.
+            </p>
+          </div>
+          <div class="col-lg-4">
+            <div class="alert-sample">
+              <strong>No live submission.</strong>
+              For real assistance, call Homestead at
+              <a href="tel:4012283995">(401) 228-3995</a>.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="row g-5">
+          <div class="col-lg-8">
+            <form class="content-card" data-quote-form>
+              <div class="mb-5">
+                <p class="eyebrow">Step 1</p>
+                <h2 class="h3">Your contact details</h2>
+                <p class="text-muted-custom">Fields are used only in the browser for this demonstration.</p>
+
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <label class="form-label" for="firstName">First name</label>
+                    <input class="form-control" id="firstName" name="firstName" type="text" required>
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label" for="lastName">Last name</label>
+                    <input class="form-control" id="lastName" name="lastName" type="text" required>
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label" for="email">Email</label>
+                    <input class="form-control" id="email" name="email" type="email" required>
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label" for="phone">Phone</label>
+                    <input class="form-control" id="phone" name="phone" type="tel" required>
+                  </div>
+                  <div class="col-12">
+                    <label class="form-label" for="projectTown">Project town and state</label>
+                    <input class="form-control" id="projectTown" name="projectTown" type="text" placeholder="Example: Johnston, RI">
+                  </div>
+                </div>
+              </div>
+
+              <div class="mb-5">
+                <p class="eyebrow">Step 2</p>
+                <h2 class="h3">The project</h2>
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <label class="form-label" for="projectType">Project type</label>
+                    <select class="form-select" id="projectType" name="projectType" required>
+                      <option value="">Choose one</option>
+                      <option>Shed</option>
+                      <option>Garage</option>
+                      <option>Gazebo or pavilion</option>
+                      <option>Pool house</option>
+                      <option>Outdoor furniture</option>
+                      <option>Playset</option>
+                      <option>Shed move</option>
+                      <option>Other outdoor project</option>
+                    </select>
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label" for="timing">Ideal timing</label>
+                    <select class="form-select" id="timing" name="timing">
+                      <option>Exploring ideas</option>
+                      <option>Within 1–3 months</option>
+                      <option>Within 3–6 months</option>
+                      <option>More than 6 months</option>
+                      <option>Connected to a specific date</option>
+                    </select>
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label" for="size">Approximate size</label>
+                    <input class="form-control" id="size" name="size" type="text" placeholder="Example: 10 × 14">
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label" for="budget">Planning budget</label>
+                    <select class="form-select" id="budget" name="budget">
+                      <option>Not sure yet</option>
+                      <option>Under $7,500</option>
+                      <option>$7,500–$15,000</option>
+                      <option>$15,000–$30,000</option>
+                      <option>Over $30,000</option>
+                    </select>
+                    <div class="form-text">Sample ranges for interface demonstration only.</div>
+                  </div>
+                  <div class="col-12">
+                    <label class="form-label" for="use">How will you use it?</label>
+                    <textarea class="form-control" id="use" name="use" rows="4" placeholder="Describe storage, workspace, entertaining, parking, play, or moving needs."></textarea>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mb-5">
+                <p class="eyebrow">Step 3</p>
+                <h2 class="h3">Site and access</h2>
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <label class="form-label" for="accessWidth">Narrowest access width</label>
+                    <input class="form-control" id="accessWidth" name="accessWidth" type="text" placeholder="Example: 12 feet">
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label" for="baseStatus">Base status</label>
+                    <select class="form-select" id="baseStatus" name="baseStatus">
+                      <option>Not evaluated</option>
+                      <option>Existing prepared base</option>
+                      <option>New base needed</option>
+                      <option>Not sure</option>
+                    </select>
+                  </div>
+                  <div class="col-12">
+                    <label class="form-label" for="constraints">Known access or site constraints</label>
+                    <textarea class="form-control" id="constraints" name="constraints" rows="3" placeholder="Gates, fences, wires, trees, slopes, turns, septic areas, or other concerns."></textarea>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mb-4">
+                <p class="eyebrow">Step 4</p>
+                <h2 class="h3">Preferences</h2>
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <label class="form-label" for="style">Style or inspiration</label>
+                    <input class="form-control" id="style" name="style" type="text" placeholder="Example: classic gable, modern studio">
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label" for="contactMethod">Preferred contact</label>
+                    <select class="form-select" id="contactMethod" name="contactMethod">
+                      <option>Phone</option>
+                      <option>Email</option>
+                    </select>
+                  </div>
+                  <div class="col-12">
+                    <label class="form-label" for="notes">Anything else?</label>
+                    <textarea class="form-control" id="notes" name="notes" rows="4"></textarea>
+                  </div>
+                </div>
+              </div>
+
+              <div class="alert-sample mb-4">
+                This button completes a local demonstration only. No information leaves this page.
+              </div>
+
+              <button class="btn btn-primary btn-lg" type="submit">Complete demo request</button>
+              <div class="alert-sample mt-4" data-quote-result hidden aria-live="polite"></div>
+            </form>
+          </div>
+
+          <aside class="col-lg-4">
+            <div class="content-card mb-4">
+              <p class="eyebrow">A useful first request includes</p>
+              <ul class="check-list">
+                <li>Product or service type</li>
+                <li>Intended use and approximate size</li>
+                <li>Property location</li>
+                <li>Photos and access measurements</li>
+                <li>Preferred timing</li>
+                <li>Must-have features</li>
+              </ul>
+            </div>
+            <div class="content-card">
+              <h2 class="h5">Need a real response?</h2>
+              <p class="text-muted-custom">This is a static design concept. Contact the current business directly.</p>
+              <a class="btn btn-outline-primary w-100" href="tel:4012283995">Call (401) 228-3995</a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div data-site-footer></div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.js"></script>
+  <script src="site.js"></script>
+</body>
+</html>
